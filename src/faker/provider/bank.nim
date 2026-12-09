@@ -36,3 +36,23 @@ proc iban*(f: Faker): string =
   case f.locale
   of "en_US": bank_en_US.iban(f)
   else: bank_en_US.iban(f)
+
+proc aba*(f: Faker): string =
+  ## Generates random aba.
+  runnableExamples:
+    let f = newFaker()
+    echo f.aba()
+
+  case f.locale
+  of "en_US": bank_en_US.aba(f)
+  else: bank_en_US.aba(f)
+
+proc swift*(f: Faker): string =
+  ## Generates random swift.
+  runnableExamples:
+    let f = newFaker()
+    echo f.swift()
+
+  case f.locale
+  of "en_US": bank_en_US.swift(f)
+  else: bank_en_US.swift(f)
