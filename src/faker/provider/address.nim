@@ -81,6 +81,18 @@ proc country*(f: Faker): string =
   of "ja_JP": address_ja_JP.country(f)
   else: address_en_US.country(f)
 
+proc countryCode*(f: Faker, representation: string): string =
+  ## Generates random countryCode.
+  runnableExamples:
+    let f = newFaker()
+    echo f.countryCode(representation: string)
+
+  case f.locale
+  of "en_US": address_en_US.countryCode(f, representation)
+  of "fa_IR": address_fa_IR.countryCode(f, representation)
+  of "ja_JP": address_ja_JP.countryCode(f, representation)
+  else: address_en_US.countryCode(f, representation)
+
 proc militaryApo*(f: Faker): string =
   ## Generates random militaryApo.
   runnableExamples:
@@ -141,6 +153,18 @@ proc postalcode*(f: Faker): string =
   of "ja_JP": address_ja_JP.postalcode(f)
   else: address_en_US.postalcode(f)
 
+proc postalcodeInState*(f: Faker, stateAbbr: string): string =
+  ## Generates random postalcodeInState.
+  runnableExamples:
+    let f = newFaker()
+    echo f.postalcodeInState(stateAbbr: string)
+
+  case f.locale
+  of "en_US": address_en_US.postalcodeInState(f, stateAbbr)
+  of "fa_IR": address_fa_IR.postalcodeInState(f, stateAbbr)
+  of "ja_JP": address_ja_JP.postalcodeInState(f, stateAbbr)
+  else: address_en_US.postalcodeInState(f, stateAbbr)
+
 proc postalcodePlus4*(f: Faker): string =
   ## Generates random postalcodePlus4.
   runnableExamples:
@@ -189,6 +213,18 @@ proc state*(f: Faker): string =
   of "ja_JP": address_ja_JP.state(f)
   else: address_en_US.state(f)
 
+proc stateAbbr*(f: Faker, includeTerritories: bool): string =
+  ## Generates random stateAbbr.
+  runnableExamples:
+    let f = newFaker()
+    echo f.stateAbbr(includeTerritories: bool)
+
+  case f.locale
+  of "en_US": address_en_US.stateAbbr(f, includeTerritories)
+  of "fa_IR": address_fa_IR.stateAbbr(f, includeTerritories)
+  of "ja_JP": address_ja_JP.stateAbbr(f, includeTerritories)
+  else: address_en_US.stateAbbr(f, includeTerritories)
+
 proc streetAddress*(f: Faker): string =
   ## Generates random streetAddress.
   runnableExamples:
@@ -236,6 +272,18 @@ proc zipcode*(f: Faker): string =
   of "fa_IR": address_fa_IR.zipcode(f)
   of "ja_JP": address_ja_JP.zipcode(f)
   else: address_en_US.zipcode(f)
+
+proc zipcodeInState*(f: Faker, stateAbbr: string): string =
+  ## Generates random zipcodeInState.
+  runnableExamples:
+    let f = newFaker()
+    echo f.zipcodeInState(stateAbbr: string)
+
+  case f.locale
+  of "en_US": address_en_US.zipcodeInState(f, stateAbbr)
+  of "fa_IR": address_fa_IR.zipcodeInState(f, stateAbbr)
+  of "ja_JP": address_ja_JP.zipcodeInState(f, stateAbbr)
+  else: address_en_US.zipcodeInState(f, stateAbbr)
 
 proc zipcodePlus4*(f: Faker): string =
   ## Generates random zipcodePlus4.

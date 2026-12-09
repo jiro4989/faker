@@ -1,10 +1,8 @@
 import random
 from strutils import join, align
 from math import `^`
-
-const
-  asciiUpperCase* = {'A'..'Z'}
-  asciiLowerCase* = {'a'..'z'}
+import ../base
+export base
 
 proc formatNumbers*(r: var Rand, format: string): string =
   ## Replace '#' to random number.

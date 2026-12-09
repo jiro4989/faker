@@ -63,7 +63,7 @@ CLI
 Supported locale
 ================
 
-I understand only English and Japanese.
+I understand English, Japanese and Persian.
 
 ======  ===========
 Locale  Description
@@ -78,29 +78,29 @@ Providers
 
 TODO list.
 
-- [ ] base
-- [o] faker.provider.address
-- [o] faker.provider.automotive
-- [o] faker.provider.bank
+- [x] base
+- [x] faker.provider.address
+- [x] faker.provider.automotive
+- [x] faker.provider.bank
 - [ ] faker.provider.barcode
-- [ ] faker.provider.color
-- [o] faker.provider.company
+- [x] faker.provider.color
+- [x] faker.provider.company
 - [ ] faker.provider.credit_card
-- [o] faker.provider.currency
+- [x] faker.provider.currency
 - [ ] faker.provider.date_time
-- [o] faker.provider.file
+- [x] faker.provider.file
 - [ ] faker.provider.geo
-- [ ] faker.provider.internet
-- [o] faker.provider.isbn
-- [o] faker.provider.job
-- [ ] faker.provider.lorem
-- [o] faker.provider.misc
-- [o] faker.provider.person
-- [o] faker.provider.phone_number
+- [x] faker.provider.internet
+- [x] faker.provider.isbn
+- [x] faker.provider.job
+- [x] faker.provider.lorem
+- [x] faker.provider.misc
+- [x] faker.provider.person
+- [x] faker.provider.phone_number
 - [ ] faker.provider.profile
 - [ ] faker.provider.python
-- [o] faker.provider.ssn
-- [o] faker.provider.user_agent
+- [x] faker.provider.ssn
+- [x] faker.provider.user_agent
 
 API document
 ============
