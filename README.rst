@@ -63,8 +63,6 @@ CLI
 Supported locale
 ================
 
-I understand English, Japanese and Persian.
-
 ======  ===========
 Locale  Description
 ======  ===========
