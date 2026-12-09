@@ -11,6 +11,3 @@ import ../../base
 export base
 
 proc ssn*(f: Faker): string
-proc areaNumber(f: Faker): string
-proc groupNumber(f: Faker): string
-proc serialNumber(f: Faker): string

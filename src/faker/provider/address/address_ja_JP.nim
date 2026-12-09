@@ -634,8 +634,8 @@ proc postalcode*(f: Faker): string =
 
   f.postcode()
 
-proc postalcodeInState*(f: Faker, stateAbbr: string): string = ""
-proc postalcodePlus4*(f: Faker): string = ""
+proc postalcodeInState*(f: Faker, stateAbbr: string): string = f.postcode()
+proc postalcodePlus4*(f: Faker): string = f.postcode() & "-" & f.numerify("####")
 proc secondaryAddress*(f: Faker): string = ""
 proc state*(f: Faker): string =
   ## ランダムに都道府県を返す。
@@ -650,5 +650,5 @@ proc stateAbbr*(f: Faker, includeTerritories: bool): string = ""
 proc streetAddress*(f: Faker): string = ""
 proc streetName*(f: Faker): string = ""
 proc streetSuffix*(f: Faker): string = ""
-proc zipcodeInState*(f: Faker, stateAbbr: string): string = ""
-proc zipcodePlus4*(f: Faker): string = ""
+proc zipcodeInState*(f: Faker, stateAbbr: string): string = f.postcode()
+proc zipcodePlus4*(f: Faker): string = f.postcode() & "-" & f.numerify("####")

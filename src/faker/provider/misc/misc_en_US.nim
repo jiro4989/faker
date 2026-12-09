@@ -19,3 +19,16 @@ proc sha1*(f: Faker): string =
   for b in f.binary(256):
     s.add(b.char)
   result = $s.secureHash()
+
+from strformat import `&`
+
+proc uuid4*(f: Faker): string =
+  ## Returns a random UUID v4 string.
+  runnableExamples:
+    let f = newFaker("en_US")
+    echo f.uuid4()
+  proc hex(n: int): string =
+    const digits = "0123456789abcdef"
+    for _ in 0..<n:
+      result.add(digits[f.randomInt(0, 15)])
+  &"{hex(8)}-{hex(4)}-4{hex(3)}-{(f.rand.sample(['8','9','a','b']))}{hex(3)}-{hex(12)}"

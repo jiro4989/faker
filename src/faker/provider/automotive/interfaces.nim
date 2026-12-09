@@ -10,3 +10,4 @@ import ../util
 export base
 
 proc licensePlate*(f: Faker): string
+proc vin*(f: Faker): string

@@ -5,6 +5,8 @@
 
 import ../base
 import automotive/automotive_en_US
+import automotive/automotive_fa_IR
+import automotive/automotive_ja_JP
 export base
 
 proc licensePlate*(f: Faker): string =
@@ -15,4 +17,18 @@ proc licensePlate*(f: Faker): string =
 
   case f.locale
   of "en_US": automotive_en_US.licensePlate(f)
+  of "fa_IR": automotive_fa_IR.licensePlate(f)
+  of "ja_JP": automotive_ja_JP.licensePlate(f)
   else: automotive_en_US.licensePlate(f)
+
+proc vin*(f: Faker): string =
+  ## Generates random vin.
+  runnableExamples:
+    let f = newFaker()
+    echo f.vin()
+
+  case f.locale
+  of "en_US": automotive_en_US.vin(f)
+  of "fa_IR": automotive_fa_IR.vin(f)
+  of "ja_JP": automotive_ja_JP.vin(f)
+  else: automotive_en_US.vin(f)

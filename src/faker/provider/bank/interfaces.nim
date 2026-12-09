@@ -12,3 +12,5 @@ export base
 proc bankCountry*(f: Faker): string
 proc bban*(f: Faker): string
 proc iban*(f: Faker): string
+proc aba*(f: Faker): string
+proc swift*(f: Faker): string

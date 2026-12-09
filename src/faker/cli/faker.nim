@@ -11,8 +11,9 @@ Usage:
 
 Examples:
     $ faker address
-    $ LANG=en_US.UTF-8 faker person
-    $ LANG=ja_JP.UTF-8 faker person
+    $ LANG=en_US.UTF-8 faker name
+    $ LANG=ja_JP.UTF-8 faker name
+    $ LANG=fa_IR.UTF-8 faker name
 
 Avairable subcommand:
     address
@@ -21,10 +22,20 @@ Avairable subcommand:
     name
     user_agent, userAgent
     ssn
+    color, colorName, hexColor
+    barcode, ean13, ean8, upcA
+    credit_card, creditCardNumber
+    geo, latitude, longitude
+    python, pyint, pystr
+    profile, simpleProfile
+    date, date_time, dateTime
+    lorem, word, sentence, paragraph
+    internet, email, userName, ipv4
 
 Avairable locale:
     en_US
     ja_JP
+    fa_IR
 
 Options:
     -h, --help    Show usage and exit.
@@ -46,6 +57,26 @@ proc main(args: seq[string]): int =
   of "name": echo fake.name()
   of "user_agent", "userAgent": echo fake.userAgent()
   of "ssn": echo fake.ssn()
+  of "color", "colorName": echo fake.colorName()
+  of "hexColor": echo fake.hexColor()
+  of "barcode", "ean13": echo fake.ean13()
+  of "ean8": echo fake.ean8()
+  of "upcA": echo fake.upcA()
+  of "credit_card", "creditCardNumber": echo fake.creditCardNumber()
+  of "geo", "latitude": echo fake.latitude()
+  of "longitude": echo fake.longitude()
+  of "python", "pyint": echo fake.pyint()
+  of "pystr": echo fake.pystr()
+  of "profile": echo fake.profile()
+  of "simpleProfile": echo fake.simpleProfile()
+  of "date", "date_time": echo fake.date()
+  of "dateTime": echo fake.dateTime()
+  of "lorem", "word": echo fake.word()
+  of "sentence": echo fake.sentence()
+  of "paragraph": echo fake.paragraph()
+  of "internet", "email": echo fake.email()
+  of "userName": echo fake.userName()
+  of "ipv4": echo fake.ipv4()
   of "-h", "--help": echo usage
   else:
     stderr.writeLine subcmd & " is not supported."

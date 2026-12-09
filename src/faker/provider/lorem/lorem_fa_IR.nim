@@ -547,3 +547,31 @@ const wordList = @[
 
 proc word*(f: Faker): string =
   f.rand.sample(wordList)
+
+from strutils import join
+
+proc words*(f: Faker, nb = 3): seq[string] =
+  for _ in 0..<nb:
+    result.add(f.word())
+
+proc sentence*(f: Faker, nbWords = 6): string =
+  let n = max(3, nbWords + f.randomInt(-2, 2))
+  join(f.words(n), " ") & "."
+
+proc sentences*(f: Faker, nb = 3): seq[string] =
+  for _ in 0..<nb:
+    result.add(f.sentence())
+
+proc paragraph*(f: Faker, nbSentences = 3): string =
+  join(f.sentences(nbSentences), " ")
+
+proc paragraphs*(f: Faker, nb = 3): seq[string] =
+  for _ in 0..<nb:
+    result.add(f.paragraph())
+
+proc text*(f: Faker, maxNbChars = 200): string =
+  while result.len < maxNbChars:
+    if result.len > 0: result.add(" ")
+    result.add(f.sentence())
+  if maxNbChars < result.len:
+    result.setLen(maxNbChars)

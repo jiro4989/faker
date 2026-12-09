@@ -5,6 +5,8 @@
 
 import ../base
 import misc/misc_en_US
+import misc/misc_fa_IR
+import misc/misc_ja_JP
 export base
 
 proc boolean*(f: Faker, chanceOfGettingTrue=50): bool =
@@ -15,6 +17,8 @@ proc boolean*(f: Faker, chanceOfGettingTrue=50): bool =
 
   case f.locale
   of "en_US": misc_en_US.boolean(f, chanceOfGettingTrue)
+  of "fa_IR": misc_fa_IR.boolean(f, chanceOfGettingTrue)
+  of "ja_JP": misc_ja_JP.boolean(f, chanceOfGettingTrue)
   else: misc_en_US.boolean(f, chanceOfGettingTrue)
 
 proc binary*(f: Faker, length = 1048576): seq[byte] =
@@ -25,6 +29,8 @@ proc binary*(f: Faker, length = 1048576): seq[byte] =
 
   case f.locale
   of "en_US": misc_en_US.binary(f, length)
+  of "fa_IR": misc_fa_IR.binary(f, length)
+  of "ja_JP": misc_ja_JP.binary(f, length)
   else: misc_en_US.binary(f, length)
 
 proc md5*(f: Faker): string =
@@ -35,6 +41,8 @@ proc md5*(f: Faker): string =
 
   case f.locale
   of "en_US": misc_en_US.md5(f)
+  of "fa_IR": misc_fa_IR.md5(f)
+  of "ja_JP": misc_ja_JP.md5(f)
   else: misc_en_US.md5(f)
 
 proc sha1*(f: Faker): string =
@@ -45,4 +53,18 @@ proc sha1*(f: Faker): string =
 
   case f.locale
   of "en_US": misc_en_US.sha1(f)
+  of "fa_IR": misc_fa_IR.sha1(f)
+  of "ja_JP": misc_ja_JP.sha1(f)
   else: misc_en_US.sha1(f)
+
+proc uuid4*(f: Faker): string =
+  ## Generates random uuid4.
+  runnableExamples:
+    let f = newFaker()
+    echo f.uuid4()
+
+  case f.locale
+  of "en_US": misc_en_US.uuid4(f)
+  of "fa_IR": misc_fa_IR.uuid4(f)
+  of "ja_JP": misc_ja_JP.uuid4(f)
+  else: misc_en_US.uuid4(f)

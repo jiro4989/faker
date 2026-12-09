@@ -6,9 +6,14 @@
 import provider/address
 import provider/automotive
 import provider/bank
+import provider/barcode
+import provider/color
 import provider/company
+import provider/credit_card
 import provider/currency
+import provider/date_time
 import provider/file
+import provider/geo
 import provider/internet
 import provider/isbn
 import provider/job
@@ -16,15 +21,22 @@ import provider/lorem
 import provider/misc
 import provider/person
 import provider/phone_number
-import provider/user_agent
+import provider/profile
+import provider/python
 import provider/ssn
+import provider/user_agent
 
 export address
 export automotive
 export bank
+export barcode
+export color
 export company
+export credit_card
 export currency
+export date_time
 export file
+export geo
 export internet
 export isbn
 export job
@@ -32,5 +44,7 @@ export lorem
 export misc
 export person
 export phone_number
-export user_agent
+export profile
+export python
 export ssn
+export user_agent
