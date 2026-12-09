@@ -11,6 +11,7 @@ runnableExamples:
   echo fake.company()
 
 from ../person import lastName
+import company_en_US as companyEn
 
 include interfaces
 
@@ -62,6 +63,12 @@ proc company*(f: Faker): string =
     "lastName", lastName,
   ]
 
-proc bs*(f: Faker): string = discard
-proc catchPhrase*(f: Faker): string = discard
-proc companySuffix*(f: Faker): string = discard
+proc bs*(f: Faker): string =
+  ## ja_JP has no native bs; fallback to en_US.
+  companyEn.bs(f)
+proc catchPhrase*(f: Faker): string =
+  ## ja_JP has no native catchPhrase; fallback to en_US.
+  companyEn.catchPhrase(f)
+proc companySuffix*(f: Faker): string =
+  ## In ja_JP suffix uses same tokens as prefix (株式会社 etc.).
+  f.companyPrefix()

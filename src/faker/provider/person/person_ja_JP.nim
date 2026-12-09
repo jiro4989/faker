@@ -280,9 +280,21 @@ genSampleFormatProc ja_JP, [
     (romanizedName, romanizedFormats, "ランダムにローマ字フルネームを返却する。"),
   ]
 
-proc prefix*(f: Faker): string = discard
-proc prefixFemale*(f: Faker): string = discard
-proc prefixMale*(f: Faker): string = discard
-proc suffix*(f: Faker): string = discard
-proc suffixFemale*(f: Faker): string = discard
-proc suffixMale*(f: Faker): string = discard
+proc prefix*(f: Faker): string =
+  ## ja_JP names have no prefix; return empty.
+  ""
+proc prefixFemale*(f: Faker): string =
+  ## ja_JP names have no prefix; return empty.
+  ""
+proc prefixMale*(f: Faker): string =
+  ## ja_JP names have no prefix; return empty.
+  ""
+proc suffix*(f: Faker): string =
+  ## ja_JP names have no suffix; return empty.
+  ""
+proc suffixFemale*(f: Faker): string =
+  ## ja_JP names have no suffix; return empty.
+  ""
+proc suffixMale*(f: Faker): string =
+  ## ja_JP names have no suffix; return empty.
+  ""
