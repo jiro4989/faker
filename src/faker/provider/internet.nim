@@ -80,3 +80,111 @@ proc email*(f: Faker): string =
   of "fa_IR": internet_fa_IR.email(f)
   of "ja_JP": internet_ja_JP.email(f)
   else: internet_en_US.email(f)
+
+proc userName*(f: Faker): string =
+  ## Generates random userName.
+  runnableExamples:
+    let f = newFaker()
+    echo f.userName()
+
+  case f.locale
+  of "en_US": internet_en_US.userName(f)
+  of "fa_IR": internet_fa_IR.userName(f)
+  of "ja_JP": internet_ja_JP.userName(f)
+  else: internet_en_US.userName(f)
+
+proc password*(f: Faker, length = 10): string =
+  ## Generates random password.
+  runnableExamples:
+    let f = newFaker()
+    echo f.password(length = 10)
+
+  case f.locale
+  of "en_US": internet_en_US.password(f, length)
+  of "fa_IR": internet_fa_IR.password(f, length)
+  of "ja_JP": internet_ja_JP.password(f, length)
+  else: internet_en_US.password(f, length)
+
+proc domainWord*(f: Faker): string =
+  ## Generates random domainWord.
+  runnableExamples:
+    let f = newFaker()
+    echo f.domainWord()
+
+  case f.locale
+  of "en_US": internet_en_US.domainWord(f)
+  of "fa_IR": internet_fa_IR.domainWord(f)
+  of "ja_JP": internet_ja_JP.domainWord(f)
+  else: internet_en_US.domainWord(f)
+
+proc domainName*(f: Faker): string =
+  ## Generates random domainName.
+  runnableExamples:
+    let f = newFaker()
+    echo f.domainName()
+
+  case f.locale
+  of "en_US": internet_en_US.domainName(f)
+  of "fa_IR": internet_fa_IR.domainName(f)
+  of "ja_JP": internet_ja_JP.domainName(f)
+  else: internet_en_US.domainName(f)
+
+proc url*(f: Faker): string =
+  ## Generates random url.
+  runnableExamples:
+    let f = newFaker()
+    echo f.url()
+
+  case f.locale
+  of "en_US": internet_en_US.url(f)
+  of "fa_IR": internet_fa_IR.url(f)
+  of "ja_JP": internet_ja_JP.url(f)
+  else: internet_en_US.url(f)
+
+proc slug*(f: Faker): string =
+  ## Generates random slug.
+  runnableExamples:
+    let f = newFaker()
+    echo f.slug()
+
+  case f.locale
+  of "en_US": internet_en_US.slug(f)
+  of "fa_IR": internet_fa_IR.slug(f)
+  of "ja_JP": internet_ja_JP.slug(f)
+  else: internet_en_US.slug(f)
+
+proc ipv4*(f: Faker): string =
+  ## Generates random ipv4.
+  runnableExamples:
+    let f = newFaker()
+    echo f.ipv4()
+
+  case f.locale
+  of "en_US": internet_en_US.ipv4(f)
+  of "fa_IR": internet_fa_IR.ipv4(f)
+  of "ja_JP": internet_ja_JP.ipv4(f)
+  else: internet_en_US.ipv4(f)
+
+proc ipv6*(f: Faker): string =
+  ## Generates random ipv6.
+  runnableExamples:
+    let f = newFaker()
+    echo f.ipv6()
+
+  case f.locale
+  of "en_US": internet_en_US.ipv6(f)
+  of "fa_IR": internet_fa_IR.ipv6(f)
+  of "ja_JP": internet_ja_JP.ipv6(f)
+  else: internet_en_US.ipv6(f)
+
+proc macAddress*(f: Faker): string =
+  ## Generates random macAddress.
+  runnableExamples:
+    let f = newFaker()
+    echo f.macAddress()
+
+  case f.locale
+  of "en_US": internet_en_US.macAddress(f)
+  of "fa_IR": internet_fa_IR.macAddress(f)
+  of "ja_JP": internet_ja_JP.macAddress(f)
+  else: internet_en_US.macAddress(f)

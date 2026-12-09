@@ -20,3 +20,75 @@ proc word*(f: Faker): string =
   of "fa_IR": lorem_fa_IR.word(f)
   of "ja_JP": lorem_ja_JP.word(f)
   else: lorem_en_US.word(f)
+
+proc words*(f: Faker, nb = 3): seq[string] =
+  ## Generates random words.
+  runnableExamples:
+    let f = newFaker()
+    echo f.words(nb = 3)
+
+  case f.locale
+  of "en_US": lorem_en_US.words(f, nb)
+  of "fa_IR": lorem_fa_IR.words(f, nb)
+  of "ja_JP": lorem_ja_JP.words(f, nb)
+  else: lorem_en_US.words(f, nb)
+
+proc sentence*(f: Faker, nbWords = 6): string =
+  ## Generates random sentence.
+  runnableExamples:
+    let f = newFaker()
+    echo f.sentence(nbWords = 6)
+
+  case f.locale
+  of "en_US": lorem_en_US.sentence(f, nbWords)
+  of "fa_IR": lorem_fa_IR.sentence(f, nbWords)
+  of "ja_JP": lorem_ja_JP.sentence(f, nbWords)
+  else: lorem_en_US.sentence(f, nbWords)
+
+proc sentences*(f: Faker, nb = 3): seq[string] =
+  ## Generates random sentences.
+  runnableExamples:
+    let f = newFaker()
+    echo f.sentences(nb = 3)
+
+  case f.locale
+  of "en_US": lorem_en_US.sentences(f, nb)
+  of "fa_IR": lorem_fa_IR.sentences(f, nb)
+  of "ja_JP": lorem_ja_JP.sentences(f, nb)
+  else: lorem_en_US.sentences(f, nb)
+
+proc paragraph*(f: Faker, nbSentences = 3): string =
+  ## Generates random paragraph.
+  runnableExamples:
+    let f = newFaker()
+    echo f.paragraph(nbSentences = 3)
+
+  case f.locale
+  of "en_US": lorem_en_US.paragraph(f, nbSentences)
+  of "fa_IR": lorem_fa_IR.paragraph(f, nbSentences)
+  of "ja_JP": lorem_ja_JP.paragraph(f, nbSentences)
+  else: lorem_en_US.paragraph(f, nbSentences)
+
+proc paragraphs*(f: Faker, nb = 3): seq[string] =
+  ## Generates random paragraphs.
+  runnableExamples:
+    let f = newFaker()
+    echo f.paragraphs(nb = 3)
+
+  case f.locale
+  of "en_US": lorem_en_US.paragraphs(f, nb)
+  of "fa_IR": lorem_fa_IR.paragraphs(f, nb)
+  of "ja_JP": lorem_ja_JP.paragraphs(f, nb)
+  else: lorem_en_US.paragraphs(f, nb)
+
+proc text*(f: Faker, maxNbChars = 200): string =
+  ## Generates random text.
+  runnableExamples:
+    let f = newFaker()
+    echo f.text(maxNbChars = 200)
+
+  case f.locale
+  of "en_US": lorem_en_US.text(f, maxNbChars)
+  of "fa_IR": lorem_fa_IR.text(f, maxNbChars)
+  of "ja_JP": lorem_ja_JP.text(f, maxNbChars)
+  else: lorem_en_US.text(f, maxNbChars)

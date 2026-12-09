@@ -977,3 +977,55 @@ const
 
 proc word*(f: Faker): string =
   f.rand.sample(wordList)
+
+from strutils import join, capitalizeAscii
+
+proc words*(f: Faker, nb = 3): seq[string] =
+  ## Returns a list of random words.
+  runnableExamples:
+    let f = newFaker("en_US")
+    echo f.words()
+  for _ in 0..<nb:
+    result.add(f.word())
+
+proc sentence*(f: Faker, nbWords = 6): string =
+  ## Returns a random sentence.
+  runnableExamples:
+    let f = newFaker("en_US")
+    echo f.sentence()
+  let n = max(3, nbWords + f.randomInt(-2, 2))
+  join(f.words(n), " ").capitalizeAscii() & "."
+
+proc sentences*(f: Faker, nb = 3): seq[string] =
+  ## Returns a list of random sentences.
+  runnableExamples:
+    let f = newFaker("en_US")
+    echo f.sentences()
+  for _ in 0..<nb:
+    result.add(f.sentence())
+
+proc paragraph*(f: Faker, nbSentences = 3): string =
+  ## Returns a random paragraph.
+  runnableExamples:
+    let f = newFaker("en_US")
+    echo f.paragraph()
+  join(f.sentences(nbSentences), " ")
+
+proc paragraphs*(f: Faker, nb = 3): seq[string] =
+  ## Returns a list of random paragraphs.
+  runnableExamples:
+    let f = newFaker("en_US")
+    echo f.paragraphs()
+  for _ in 0..<nb:
+    result.add(f.paragraph())
+
+proc text*(f: Faker, maxNbChars = 200): string =
+  ## Returns random text up to maxNbChars.
+  runnableExamples:
+    let f = newFaker("en_US")
+    echo f.text()
+  while result.len < maxNbChars:
+    if result.len > 0: result.add(" ")
+    result.add(f.sentence())
+  if maxNbChars < result.len:
+    result.setLen(maxNbChars)
