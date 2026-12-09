@@ -5,6 +5,7 @@
 
 import ../base
 import company/company_en_US
+import company/company_fa_IR
 import company/company_ja_JP
 export base
 
@@ -16,6 +17,7 @@ proc bs*(f: Faker): string =
 
   case f.locale
   of "en_US": company_en_US.bs(f)
+  of "fa_IR": company_fa_IR.bs(f)
   of "ja_JP": company_ja_JP.bs(f)
   else: company_en_US.bs(f)
 
@@ -27,6 +29,7 @@ proc catchPhrase*(f: Faker): string =
 
   case f.locale
   of "en_US": company_en_US.catchPhrase(f)
+  of "fa_IR": company_fa_IR.catchPhrase(f)
   of "ja_JP": company_ja_JP.catchPhrase(f)
   else: company_en_US.catchPhrase(f)
 
@@ -38,6 +41,7 @@ proc company*(f: Faker): string =
 
   case f.locale
   of "en_US": company_en_US.company(f)
+  of "fa_IR": company_fa_IR.company(f)
   of "ja_JP": company_ja_JP.company(f)
   else: company_en_US.company(f)
 
@@ -49,5 +53,6 @@ proc companySuffix*(f: Faker): string =
 
   case f.locale
   of "en_US": company_en_US.companySuffix(f)
+  of "fa_IR": company_fa_IR.companySuffix(f)
   of "ja_JP": company_ja_JP.companySuffix(f)
   else: company_en_US.companySuffix(f)

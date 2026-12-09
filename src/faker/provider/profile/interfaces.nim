@@ -8,21 +8,5 @@ import random
 import ../../base
 export base
 
-type
-  Profile* = object
-    name*: string
-    address*: string
-    birthdate*: string
-    job*: string
-    company*: string
-    ssn*: string
-    email*: string
-    username*: string
-
-  SimpleProfile* = object
-    name*: string
-    address*: string
-    birthdate*: string
-
 proc profile*(f: Faker): Profile
 proc simpleProfile*(f: Faker): SimpleProfile

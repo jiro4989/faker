@@ -5,6 +5,7 @@
 
 import ../base
 import profile/profile_en_US
+import profile/profile_fa_IR
 export base
 
 proc profile*(f: Faker): Profile =
@@ -15,6 +16,7 @@ proc profile*(f: Faker): Profile =
 
   case f.locale
   of "en_US": profile_en_US.profile(f)
+  of "fa_IR": profile_fa_IR.profile(f)
   else: profile_en_US.profile(f)
 
 proc simpleProfile*(f: Faker): SimpleProfile =
@@ -25,4 +27,5 @@ proc simpleProfile*(f: Faker): SimpleProfile =
 
   case f.locale
   of "en_US": profile_en_US.simpleProfile(f)
+  of "fa_IR": profile_fa_IR.simpleProfile(f)
   else: profile_en_US.simpleProfile(f)

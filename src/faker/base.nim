@@ -10,6 +10,21 @@ type
     locale*: string
     rand*: Rand
 
+  Profile* = object
+    name*: string
+    address*: string
+    birthdate*: string
+    job*: string
+    company*: string
+    ssn*: string
+    email*: string
+    username*: string
+
+  SimpleProfile* = object
+    name*: string
+    address*: string
+    birthdate*: string
+
 const
   asciiLetters* = {'a'..'z', 'A'..'Z'}
   asciiLowercase* = {'a'..'z'}
