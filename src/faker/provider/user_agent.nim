@@ -5,6 +5,8 @@
 
 import ../base
 import user_agent/user_agent_en_US
+import user_agent/user_agent_fa_IR
+import user_agent/user_agent_ja_JP
 export base
 
 proc userAgent*(f: Faker): string =
@@ -15,6 +17,8 @@ proc userAgent*(f: Faker): string =
 
   case f.locale
   of "en_US": user_agent_en_US.userAgent(f)
+  of "fa_IR": user_agent_fa_IR.userAgent(f)
+  of "ja_JP": user_agent_ja_JP.userAgent(f)
   else: user_agent_en_US.userAgent(f)
 
 proc chrome*(f: Faker): string =
@@ -25,6 +29,8 @@ proc chrome*(f: Faker): string =
 
   case f.locale
   of "en_US": user_agent_en_US.chrome(f)
+  of "fa_IR": user_agent_fa_IR.chrome(f)
+  of "ja_JP": user_agent_ja_JP.chrome(f)
   else: user_agent_en_US.chrome(f)
 
 proc firefox*(f: Faker): string =
@@ -35,6 +41,8 @@ proc firefox*(f: Faker): string =
 
   case f.locale
   of "en_US": user_agent_en_US.firefox(f)
+  of "fa_IR": user_agent_fa_IR.firefox(f)
+  of "ja_JP": user_agent_ja_JP.firefox(f)
   else: user_agent_en_US.firefox(f)
 
 proc opera*(f: Faker): string =
@@ -45,6 +53,8 @@ proc opera*(f: Faker): string =
 
   case f.locale
   of "en_US": user_agent_en_US.opera(f)
+  of "fa_IR": user_agent_fa_IR.opera(f)
+  of "ja_JP": user_agent_ja_JP.opera(f)
   else: user_agent_en_US.opera(f)
 
 proc safari*(f: Faker): string =
@@ -55,6 +65,8 @@ proc safari*(f: Faker): string =
 
   case f.locale
   of "en_US": user_agent_en_US.safari(f)
+  of "fa_IR": user_agent_fa_IR.safari(f)
+  of "ja_JP": user_agent_ja_JP.safari(f)
   else: user_agent_en_US.safari(f)
 
 proc internetExplorer*(f: Faker): string =
@@ -65,6 +77,8 @@ proc internetExplorer*(f: Faker): string =
 
   case f.locale
   of "en_US": user_agent_en_US.internetExplorer(f)
+  of "fa_IR": user_agent_fa_IR.internetExplorer(f)
+  of "ja_JP": user_agent_ja_JP.internetExplorer(f)
   else: user_agent_en_US.internetExplorer(f)
 
 proc linuxPlatformToken*(f: Faker): string =
@@ -75,6 +89,8 @@ proc linuxPlatformToken*(f: Faker): string =
 
   case f.locale
   of "en_US": user_agent_en_US.linuxPlatformToken(f)
+  of "fa_IR": user_agent_fa_IR.linuxPlatformToken(f)
+  of "ja_JP": user_agent_ja_JP.linuxPlatformToken(f)
   else: user_agent_en_US.linuxPlatformToken(f)
 
 proc macPlatformToken*(f: Faker): string =
@@ -85,6 +101,8 @@ proc macPlatformToken*(f: Faker): string =
 
   case f.locale
   of "en_US": user_agent_en_US.macPlatformToken(f)
+  of "fa_IR": user_agent_fa_IR.macPlatformToken(f)
+  of "ja_JP": user_agent_ja_JP.macPlatformToken(f)
   else: user_agent_en_US.macPlatformToken(f)
 
 proc androidPlatformToken*(f: Faker): string =
@@ -95,6 +113,8 @@ proc androidPlatformToken*(f: Faker): string =
 
   case f.locale
   of "en_US": user_agent_en_US.androidPlatformToken(f)
+  of "fa_IR": user_agent_fa_IR.androidPlatformToken(f)
+  of "ja_JP": user_agent_ja_JP.androidPlatformToken(f)
   else: user_agent_en_US.androidPlatformToken(f)
 
 proc iosPlatformToken*(f: Faker): string =
@@ -105,6 +125,8 @@ proc iosPlatformToken*(f: Faker): string =
 
   case f.locale
   of "en_US": user_agent_en_US.iosPlatformToken(f)
+  of "fa_IR": user_agent_fa_IR.iosPlatformToken(f)
+  of "ja_JP": user_agent_ja_JP.iosPlatformToken(f)
   else: user_agent_en_US.iosPlatformToken(f)
 
 proc windowsPlatformToken*(f: Faker): string =
@@ -115,6 +137,8 @@ proc windowsPlatformToken*(f: Faker): string =
 
   case f.locale
   of "en_US": user_agent_en_US.windowsPlatformToken(f)
+  of "fa_IR": user_agent_fa_IR.windowsPlatformToken(f)
+  of "ja_JP": user_agent_ja_JP.windowsPlatformToken(f)
   else: user_agent_en_US.windowsPlatformToken(f)
 
 proc linuxProcessor*(f: Faker): string =
@@ -125,6 +149,8 @@ proc linuxProcessor*(f: Faker): string =
 
   case f.locale
   of "en_US": user_agent_en_US.linuxProcessor(f)
+  of "fa_IR": user_agent_fa_IR.linuxProcessor(f)
+  of "ja_JP": user_agent_ja_JP.linuxProcessor(f)
   else: user_agent_en_US.linuxProcessor(f)
 
 proc macProcessor*(f: Faker): string =
@@ -135,4 +161,6 @@ proc macProcessor*(f: Faker): string =
 
   case f.locale
   of "en_US": user_agent_en_US.macProcessor(f)
+  of "fa_IR": user_agent_fa_IR.macProcessor(f)
+  of "ja_JP": user_agent_ja_JP.macProcessor(f)
   else: user_agent_en_US.macProcessor(f)

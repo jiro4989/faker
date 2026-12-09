@@ -5,6 +5,8 @@
 
 import ../base
 import file/file_en_US
+import file/file_fa_IR
+import file/file_ja_JP
 export base
 
 proc fileExtension*(f: Faker, category=""): string =
@@ -15,6 +17,8 @@ proc fileExtension*(f: Faker, category=""): string =
 
   case f.locale
   of "en_US": file_en_US.fileExtension(f, category)
+  of "fa_IR": file_fa_IR.fileExtension(f, category)
+  of "ja_JP": file_ja_JP.fileExtension(f, category)
   else: file_en_US.fileExtension(f, category)
 
 proc fileName*(f: Faker, category="", extension=""): string =
@@ -25,6 +29,8 @@ proc fileName*(f: Faker, category="", extension=""): string =
 
   case f.locale
   of "en_US": file_en_US.fileName(f, category, extension)
+  of "fa_IR": file_fa_IR.fileName(f, category, extension)
+  of "ja_JP": file_ja_JP.fileName(f, category, extension)
   else: file_en_US.fileName(f, category, extension)
 
 proc filePath*(f: Faker, depth=1, category="", extension=""): string =
@@ -35,6 +41,8 @@ proc filePath*(f: Faker, depth=1, category="", extension=""): string =
 
   case f.locale
   of "en_US": file_en_US.filePath(f, depth, category, extension)
+  of "fa_IR": file_fa_IR.filePath(f, depth, category, extension)
+  of "ja_JP": file_ja_JP.filePath(f, depth, category, extension)
   else: file_en_US.filePath(f, depth, category, extension)
 
 proc mimeType*(f: Faker, category=""): string =
@@ -45,6 +53,8 @@ proc mimeType*(f: Faker, category=""): string =
 
   case f.locale
   of "en_US": file_en_US.mimeType(f, category)
+  of "fa_IR": file_fa_IR.mimeType(f, category)
+  of "ja_JP": file_ja_JP.mimeType(f, category)
   else: file_en_US.mimeType(f, category)
 
 proc unixDevice*(f: Faker, prefix=""): string =
@@ -55,6 +65,8 @@ proc unixDevice*(f: Faker, prefix=""): string =
 
   case f.locale
   of "en_US": file_en_US.unixDevice(f, prefix)
+  of "fa_IR": file_fa_IR.unixDevice(f, prefix)
+  of "ja_JP": file_ja_JP.unixDevice(f, prefix)
   else: file_en_US.unixDevice(f, prefix)
 
 proc unixPartition*(f: Faker, prefix=""): string =
@@ -65,4 +77,6 @@ proc unixPartition*(f: Faker, prefix=""): string =
 
   case f.locale
   of "en_US": file_en_US.unixPartition(f, prefix)
+  of "fa_IR": file_fa_IR.unixPartition(f, prefix)
+  of "ja_JP": file_ja_JP.unixPartition(f, prefix)
   else: file_en_US.unixPartition(f, prefix)

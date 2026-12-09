@@ -5,6 +5,8 @@
 
 import ../base
 import python/python_en_US
+import python/python_fa_IR
+import python/python_ja_JP
 import tables
 export base
 
@@ -16,6 +18,8 @@ proc pybool*(f: Faker): bool =
 
   case f.locale
   of "en_US": python_en_US.pybool(f)
+  of "fa_IR": python_fa_IR.pybool(f)
+  of "ja_JP": python_ja_JP.pybool(f)
   else: python_en_US.pybool(f)
 
 proc pyint*(f: Faker, min = 0, max = 9999): int =
@@ -26,6 +30,8 @@ proc pyint*(f: Faker, min = 0, max = 9999): int =
 
   case f.locale
   of "en_US": python_en_US.pyint(f, min, max)
+  of "fa_IR": python_fa_IR.pyint(f, min, max)
+  of "ja_JP": python_ja_JP.pyint(f, min, max)
   else: python_en_US.pyint(f, min, max)
 
 proc pyfloat*(f: Faker, min = 0.0, max = 1.0): float =
@@ -36,6 +42,8 @@ proc pyfloat*(f: Faker, min = 0.0, max = 1.0): float =
 
   case f.locale
   of "en_US": python_en_US.pyfloat(f, min, max)
+  of "fa_IR": python_fa_IR.pyfloat(f, min, max)
+  of "ja_JP": python_ja_JP.pyfloat(f, min, max)
   else: python_en_US.pyfloat(f, min, max)
 
 proc pystr*(f: Faker, minChars = 5, maxChars = 20): string =
@@ -46,6 +54,8 @@ proc pystr*(f: Faker, minChars = 5, maxChars = 20): string =
 
   case f.locale
   of "en_US": python_en_US.pystr(f, minChars, maxChars)
+  of "fa_IR": python_fa_IR.pystr(f, minChars, maxChars)
+  of "ja_JP": python_ja_JP.pystr(f, minChars, maxChars)
   else: python_en_US.pystr(f, minChars, maxChars)
 
 proc pylist*(f: Faker, nbElements = 10): seq[int] =
@@ -56,6 +66,8 @@ proc pylist*(f: Faker, nbElements = 10): seq[int] =
 
   case f.locale
   of "en_US": python_en_US.pylist(f, nbElements)
+  of "fa_IR": python_fa_IR.pylist(f, nbElements)
+  of "ja_JP": python_ja_JP.pylist(f, nbElements)
   else: python_en_US.pylist(f, nbElements)
 
 proc pydict*(f: Faker, nbElements = 5): Table[string, int] =
@@ -66,4 +78,6 @@ proc pydict*(f: Faker, nbElements = 5): Table[string, int] =
 
   case f.locale
   of "en_US": python_en_US.pydict(f, nbElements)
+  of "fa_IR": python_fa_IR.pydict(f, nbElements)
+  of "ja_JP": python_ja_JP.pydict(f, nbElements)
   else: python_en_US.pydict(f, nbElements)

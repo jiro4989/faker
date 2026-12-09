@@ -6,6 +6,7 @@
 import ../base
 import bank/bank_en_US
 import bank/bank_fa_IR
+import bank/bank_ja_JP
 export base
 
 proc bankCountry*(f: Faker): string =
@@ -17,6 +18,7 @@ proc bankCountry*(f: Faker): string =
   case f.locale
   of "en_US": bank_en_US.bankCountry(f)
   of "fa_IR": bank_fa_IR.bankCountry(f)
+  of "ja_JP": bank_ja_JP.bankCountry(f)
   else: bank_en_US.bankCountry(f)
 
 proc bban*(f: Faker): string =
@@ -28,6 +30,7 @@ proc bban*(f: Faker): string =
   case f.locale
   of "en_US": bank_en_US.bban(f)
   of "fa_IR": bank_fa_IR.bban(f)
+  of "ja_JP": bank_ja_JP.bban(f)
   else: bank_en_US.bban(f)
 
 proc iban*(f: Faker): string =
@@ -39,6 +42,7 @@ proc iban*(f: Faker): string =
   case f.locale
   of "en_US": bank_en_US.iban(f)
   of "fa_IR": bank_fa_IR.iban(f)
+  of "ja_JP": bank_ja_JP.iban(f)
   else: bank_en_US.iban(f)
 
 proc aba*(f: Faker): string =
@@ -50,6 +54,7 @@ proc aba*(f: Faker): string =
   case f.locale
   of "en_US": bank_en_US.aba(f)
   of "fa_IR": bank_fa_IR.aba(f)
+  of "ja_JP": bank_ja_JP.aba(f)
   else: bank_en_US.aba(f)
 
 proc swift*(f: Faker): string =
@@ -61,4 +66,5 @@ proc swift*(f: Faker): string =
   case f.locale
   of "en_US": bank_en_US.swift(f)
   of "fa_IR": bank_fa_IR.swift(f)
+  of "ja_JP": bank_ja_JP.swift(f)
   else: bank_en_US.swift(f)

@@ -5,6 +5,8 @@
 
 import ../base
 import date_time/date_time_en_US
+import date_time/date_time_fa_IR
+import date_time/date_time_ja_JP
 export base
 
 proc date*(f: Faker): string =
@@ -15,6 +17,8 @@ proc date*(f: Faker): string =
 
   case f.locale
   of "en_US": date_time_en_US.date(f)
+  of "fa_IR": date_time_fa_IR.date(f)
+  of "ja_JP": date_time_ja_JP.date(f)
   else: date_time_en_US.date(f)
 
 proc dateTime*(f: Faker): string =
@@ -25,6 +29,8 @@ proc dateTime*(f: Faker): string =
 
   case f.locale
   of "en_US": date_time_en_US.dateTime(f)
+  of "fa_IR": date_time_fa_IR.dateTime(f)
+  of "ja_JP": date_time_ja_JP.dateTime(f)
   else: date_time_en_US.dateTime(f)
 
 proc iso8601*(f: Faker): string =
@@ -35,6 +41,8 @@ proc iso8601*(f: Faker): string =
 
   case f.locale
   of "en_US": date_time_en_US.iso8601(f)
+  of "fa_IR": date_time_fa_IR.iso8601(f)
+  of "ja_JP": date_time_ja_JP.iso8601(f)
   else: date_time_en_US.iso8601(f)
 
 proc year*(f: Faker): int =
@@ -45,6 +53,8 @@ proc year*(f: Faker): int =
 
   case f.locale
   of "en_US": date_time_en_US.year(f)
+  of "fa_IR": date_time_fa_IR.year(f)
+  of "ja_JP": date_time_ja_JP.year(f)
   else: date_time_en_US.year(f)
 
 proc month*(f: Faker): int =
@@ -55,6 +65,8 @@ proc month*(f: Faker): int =
 
   case f.locale
   of "en_US": date_time_en_US.month(f)
+  of "fa_IR": date_time_fa_IR.month(f)
+  of "ja_JP": date_time_ja_JP.month(f)
   else: date_time_en_US.month(f)
 
 proc day*(f: Faker): int =
@@ -65,6 +77,8 @@ proc day*(f: Faker): int =
 
   case f.locale
   of "en_US": date_time_en_US.day(f)
+  of "fa_IR": date_time_fa_IR.day(f)
+  of "ja_JP": date_time_ja_JP.day(f)
   else: date_time_en_US.day(f)
 
 proc hour*(f: Faker): int =
@@ -75,6 +89,8 @@ proc hour*(f: Faker): int =
 
   case f.locale
   of "en_US": date_time_en_US.hour(f)
+  of "fa_IR": date_time_fa_IR.hour(f)
+  of "ja_JP": date_time_ja_JP.hour(f)
   else: date_time_en_US.hour(f)
 
 proc minute*(f: Faker): int =
@@ -85,6 +101,8 @@ proc minute*(f: Faker): int =
 
   case f.locale
   of "en_US": date_time_en_US.minute(f)
+  of "fa_IR": date_time_fa_IR.minute(f)
+  of "ja_JP": date_time_ja_JP.minute(f)
   else: date_time_en_US.minute(f)
 
 proc timezone*(f: Faker): string =
@@ -95,6 +113,8 @@ proc timezone*(f: Faker): string =
 
   case f.locale
   of "en_US": date_time_en_US.timezone(f)
+  of "fa_IR": date_time_fa_IR.timezone(f)
+  of "ja_JP": date_time_ja_JP.timezone(f)
   else: date_time_en_US.timezone(f)
 
 proc unixTime*(f: Faker): int =
@@ -105,4 +125,6 @@ proc unixTime*(f: Faker): int =
 
   case f.locale
   of "en_US": date_time_en_US.unixTime(f)
+  of "fa_IR": date_time_fa_IR.unixTime(f)
+  of "ja_JP": date_time_ja_JP.unixTime(f)
   else: date_time_en_US.unixTime(f)

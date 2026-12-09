@@ -5,6 +5,8 @@
 
 import ../base
 import currency/currency_en_US
+import currency/currency_fa_IR
+import currency/currency_ja_JP
 export base
 
 proc currency*(f: Faker): (string, string) =
@@ -15,6 +17,8 @@ proc currency*(f: Faker): (string, string) =
 
   case f.locale
   of "en_US": currency_en_US.currency(f)
+  of "fa_IR": currency_fa_IR.currency(f)
+  of "ja_JP": currency_ja_JP.currency(f)
   else: currency_en_US.currency(f)
 
 proc currencyCode*(f: Faker): string =
@@ -25,6 +29,8 @@ proc currencyCode*(f: Faker): string =
 
   case f.locale
   of "en_US": currency_en_US.currencyCode(f)
+  of "fa_IR": currency_fa_IR.currencyCode(f)
+  of "ja_JP": currency_ja_JP.currencyCode(f)
   else: currency_en_US.currencyCode(f)
 
 proc currencyName*(f: Faker): string =
@@ -35,6 +41,8 @@ proc currencyName*(f: Faker): string =
 
   case f.locale
   of "en_US": currency_en_US.currencyName(f)
+  of "fa_IR": currency_fa_IR.currencyName(f)
+  of "ja_JP": currency_ja_JP.currencyName(f)
   else: currency_en_US.currencyName(f)
 
 proc currencySymbol*(f: Faker): string =
@@ -45,6 +53,8 @@ proc currencySymbol*(f: Faker): string =
 
   case f.locale
   of "en_US": currency_en_US.currencySymbol(f)
+  of "fa_IR": currency_fa_IR.currencySymbol(f)
+  of "ja_JP": currency_ja_JP.currencySymbol(f)
   else: currency_en_US.currencySymbol(f)
 
 proc cryptocurrency*(f: Faker): (string, string) =
@@ -55,6 +65,8 @@ proc cryptocurrency*(f: Faker): (string, string) =
 
   case f.locale
   of "en_US": currency_en_US.cryptocurrency(f)
+  of "fa_IR": currency_fa_IR.cryptocurrency(f)
+  of "ja_JP": currency_ja_JP.cryptocurrency(f)
   else: currency_en_US.cryptocurrency(f)
 
 proc cryptocurrencyCode*(f: Faker): string =
@@ -65,6 +77,8 @@ proc cryptocurrencyCode*(f: Faker): string =
 
   case f.locale
   of "en_US": currency_en_US.cryptocurrencyCode(f)
+  of "fa_IR": currency_fa_IR.cryptocurrencyCode(f)
+  of "ja_JP": currency_ja_JP.cryptocurrencyCode(f)
   else: currency_en_US.cryptocurrencyCode(f)
 
 proc cryptocurrencyName*(f: Faker): string =
@@ -75,4 +89,6 @@ proc cryptocurrencyName*(f: Faker): string =
 
   case f.locale
   of "en_US": currency_en_US.cryptocurrencyName(f)
+  of "fa_IR": currency_fa_IR.cryptocurrencyName(f)
+  of "ja_JP": currency_ja_JP.cryptocurrencyName(f)
   else: currency_en_US.cryptocurrencyName(f)

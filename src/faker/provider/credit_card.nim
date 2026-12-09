@@ -5,6 +5,8 @@
 
 import ../base
 import credit_card/credit_card_en_US
+import credit_card/credit_card_fa_IR
+import credit_card/credit_card_ja_JP
 export base
 
 proc creditCardProvider*(f: Faker): string =
@@ -15,6 +17,8 @@ proc creditCardProvider*(f: Faker): string =
 
   case f.locale
   of "en_US": credit_card_en_US.creditCardProvider(f)
+  of "fa_IR": credit_card_fa_IR.creditCardProvider(f)
+  of "ja_JP": credit_card_ja_JP.creditCardProvider(f)
   else: credit_card_en_US.creditCardProvider(f)
 
 proc creditCardNumber*(f: Faker, provider = ""): string =
@@ -25,6 +29,8 @@ proc creditCardNumber*(f: Faker, provider = ""): string =
 
   case f.locale
   of "en_US": credit_card_en_US.creditCardNumber(f, provider)
+  of "fa_IR": credit_card_fa_IR.creditCardNumber(f, provider)
+  of "ja_JP": credit_card_ja_JP.creditCardNumber(f, provider)
   else: credit_card_en_US.creditCardNumber(f, provider)
 
 proc creditCardExpire*(f: Faker): string =
@@ -35,6 +41,8 @@ proc creditCardExpire*(f: Faker): string =
 
   case f.locale
   of "en_US": credit_card_en_US.creditCardExpire(f)
+  of "fa_IR": credit_card_fa_IR.creditCardExpire(f)
+  of "ja_JP": credit_card_ja_JP.creditCardExpire(f)
   else: credit_card_en_US.creditCardExpire(f)
 
 proc creditCardSecurityCode*(f: Faker, provider = ""): string =
@@ -45,4 +53,6 @@ proc creditCardSecurityCode*(f: Faker, provider = ""): string =
 
   case f.locale
   of "en_US": credit_card_en_US.creditCardSecurityCode(f, provider)
+  of "fa_IR": credit_card_fa_IR.creditCardSecurityCode(f, provider)
+  of "ja_JP": credit_card_ja_JP.creditCardSecurityCode(f, provider)
   else: credit_card_en_US.creditCardSecurityCode(f, provider)

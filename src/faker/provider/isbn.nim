@@ -5,6 +5,8 @@
 
 import ../base
 import isbn/isbn_en_US
+import isbn/isbn_fa_IR
+import isbn/isbn_ja_JP
 export base
 
 proc isbn13*(f: Faker, separator=""): string =
@@ -15,6 +17,8 @@ proc isbn13*(f: Faker, separator=""): string =
 
   case f.locale
   of "en_US": isbn_en_US.isbn13(f, separator)
+  of "fa_IR": isbn_fa_IR.isbn13(f, separator)
+  of "ja_JP": isbn_ja_JP.isbn13(f, separator)
   else: isbn_en_US.isbn13(f, separator)
 
 proc isbn10*(f: Faker, separator=""): string =
@@ -25,4 +29,6 @@ proc isbn10*(f: Faker, separator=""): string =
 
   case f.locale
   of "en_US": isbn_en_US.isbn10(f, separator)
+  of "fa_IR": isbn_fa_IR.isbn10(f, separator)
+  of "ja_JP": isbn_ja_JP.isbn10(f, separator)
   else: isbn_en_US.isbn10(f, separator)

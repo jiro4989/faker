@@ -5,6 +5,8 @@
 
 import ../base
 import barcode/barcode_en_US
+import barcode/barcode_fa_IR
+import barcode/barcode_ja_JP
 export base
 
 proc ean8*(f: Faker): string =
@@ -15,6 +17,8 @@ proc ean8*(f: Faker): string =
 
   case f.locale
   of "en_US": barcode_en_US.ean8(f)
+  of "fa_IR": barcode_fa_IR.ean8(f)
+  of "ja_JP": barcode_ja_JP.ean8(f)
   else: barcode_en_US.ean8(f)
 
 proc ean13*(f: Faker): string =
@@ -25,6 +29,8 @@ proc ean13*(f: Faker): string =
 
   case f.locale
   of "en_US": barcode_en_US.ean13(f)
+  of "fa_IR": barcode_fa_IR.ean13(f)
+  of "ja_JP": barcode_ja_JP.ean13(f)
   else: barcode_en_US.ean13(f)
 
 proc upcA*(f: Faker): string =
@@ -35,6 +41,8 @@ proc upcA*(f: Faker): string =
 
   case f.locale
   of "en_US": barcode_en_US.upcA(f)
+  of "fa_IR": barcode_fa_IR.upcA(f)
+  of "ja_JP": barcode_ja_JP.upcA(f)
   else: barcode_en_US.upcA(f)
 
 proc upcE*(f: Faker): string =
@@ -45,4 +53,6 @@ proc upcE*(f: Faker): string =
 
   case f.locale
   of "en_US": barcode_en_US.upcE(f)
+  of "fa_IR": barcode_fa_IR.upcE(f)
+  of "ja_JP": barcode_ja_JP.upcE(f)
   else: barcode_en_US.upcE(f)

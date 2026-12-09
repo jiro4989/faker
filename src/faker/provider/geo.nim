@@ -5,6 +5,8 @@
 
 import ../base
 import geo/geo_en_US
+import geo/geo_fa_IR
+import geo/geo_ja_JP
 export base
 
 proc latitude*(f: Faker): float =
@@ -15,6 +17,8 @@ proc latitude*(f: Faker): float =
 
   case f.locale
   of "en_US": geo_en_US.latitude(f)
+  of "fa_IR": geo_fa_IR.latitude(f)
+  of "ja_JP": geo_ja_JP.latitude(f)
   else: geo_en_US.latitude(f)
 
 proc longitude*(f: Faker): float =
@@ -25,6 +29,8 @@ proc longitude*(f: Faker): float =
 
   case f.locale
   of "en_US": geo_en_US.longitude(f)
+  of "fa_IR": geo_fa_IR.longitude(f)
+  of "ja_JP": geo_ja_JP.longitude(f)
   else: geo_en_US.longitude(f)
 
 proc latlng*(f: Faker): tuple[lat: float, lng: float] =
@@ -35,6 +41,8 @@ proc latlng*(f: Faker): tuple[lat: float, lng: float] =
 
   case f.locale
   of "en_US": geo_en_US.latlng(f)
+  of "fa_IR": geo_fa_IR.latlng(f)
+  of "ja_JP": geo_ja_JP.latlng(f)
   else: geo_en_US.latlng(f)
 
 proc coordinate*(f: Faker): tuple[lat: float, lng: float] =
@@ -45,4 +53,6 @@ proc coordinate*(f: Faker): tuple[lat: float, lng: float] =
 
   case f.locale
   of "en_US": geo_en_US.coordinate(f)
+  of "fa_IR": geo_fa_IR.coordinate(f)
+  of "ja_JP": geo_ja_JP.coordinate(f)
   else: geo_en_US.coordinate(f)

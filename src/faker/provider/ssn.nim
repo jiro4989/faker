@@ -6,6 +6,7 @@
 import ../base
 import ssn/ssn_en_US
 import ssn/ssn_fa_IR
+import ssn/ssn_ja_JP
 export base
 
 proc ssn*(f: Faker): string =
@@ -17,4 +18,5 @@ proc ssn*(f: Faker): string =
   case f.locale
   of "en_US": ssn_en_US.ssn(f)
   of "fa_IR": ssn_fa_IR.ssn(f)
+  of "ja_JP": ssn_ja_JP.ssn(f)
   else: ssn_en_US.ssn(f)
