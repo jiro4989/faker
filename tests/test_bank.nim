@@ -27,3 +27,10 @@ suite "bank gaps":
       check s.len in [8, 11]
       for c in s:
         check c in {'A'..'Z', '0'..'9'}
+
+  test "bank fa_IR":
+    let f = newFaker("fa_IR", seed = 23)
+    check f.bankCountry() == "IR"
+    check f.bban().len == 22
+    check f.iban().startsWith("IR")
+    check f.iban().len == 26
