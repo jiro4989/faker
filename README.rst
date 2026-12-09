@@ -102,6 +102,18 @@ TODO list.
 - [x] faker.provider.ssn
 - [x] faker.provider.user_agent
 
+Roadmap
+=======
+
+Compared against `faker-js/faker <https://github.com/faker-js/faker>`_ (28 modules).
+See ROADMAP.md for the full mapping table.
+
+- [ ] Phase 1 — Consolidate: `string` (uuid/nanoid/alpha), `number` (int/float/binary/octal/hex), `helpers.fake` template + `multiple`, `date_time` (past/future/birthdate/weekday), `finance` (account/pin/transaction/bitcoin/ethereum)
+- [ ] Phase 2 — Easy data lists: `animal`, `food`, `music`, `hacker`, `commerce`, `book` expansion (title/author/genre)
+- [ ] Phase 3 — Technical: `git`, `database`, `image`, `airline`, `science`, `medical`, `vehicle`/`system` expansions
+- [ ] Phase 4 — Locale depth: universal data gets ja_JP/fa_IR delegating wrappers; locale-sensitive gets real lists
+- [ ] Phase 5 — Docs/CLI/CI: generated CLI (`--locale`, `--seed`, `--count`), README coverage table, migrate md5/sha1 to `checksums`
+
 API document
 ============
 
