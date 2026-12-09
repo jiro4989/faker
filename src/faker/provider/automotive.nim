@@ -16,3 +16,13 @@ proc licensePlate*(f: Faker): string =
   case f.locale
   of "en_US": automotive_en_US.licensePlate(f)
   else: automotive_en_US.licensePlate(f)
+
+proc vin*(f: Faker): string =
+  ## Generates random vin.
+  runnableExamples:
+    let f = newFaker()
+    echo f.vin()
+
+  case f.locale
+  of "en_US": automotive_en_US.vin(f)
+  else: automotive_en_US.vin(f)

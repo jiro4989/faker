@@ -18,3 +18,4 @@ proc binary*(f: Faker, length = 1048576): seq[byte]
 
 proc md5*(f: Faker): string
 proc sha1*(f: Faker): string
+proc uuid4*(f: Faker): string

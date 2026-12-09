@@ -46,3 +46,13 @@ proc sha1*(f: Faker): string =
   case f.locale
   of "en_US": misc_en_US.sha1(f)
   else: misc_en_US.sha1(f)
+
+proc uuid4*(f: Faker): string =
+  ## Generates random uuid4.
+  runnableExamples:
+    let f = newFaker()
+    echo f.uuid4()
+
+  case f.locale
+  of "en_US": misc_en_US.uuid4(f)
+  else: misc_en_US.uuid4(f)
