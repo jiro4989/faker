@@ -1717,7 +1717,14 @@ proc citySuffix*(f: Faker): string =
 
 proc country*(f: Faker): string =
   f.rand.sample(countryNames)
-proc countryCode*(f: Faker, representation: string): string = "TODO"
+proc countryCode*(f: Faker, representation: string): string =
+  ## Returns random country code (alpha-2 by default, alpha-3 if requested).
+  runnableExamples:
+    let f = newFaker("en_US")
+    echo f.countryCode("alpha-2")
+  let c = f.rand.sample(countries)
+  if "3" in representation: c.alpha3Code
+  else: c.alpha2Code
 proc militaryApo*(f: Faker): string =
   ## Returns random military apo.
   runnableExamples:
@@ -1742,11 +1749,36 @@ proc militaryDpo*(f: Faker): string =
   let y = f.rand.rand(1..9999)
   &"Unit {x}, Box {y}"
 
-proc militaryShip*(f: Faker): string = "TODO"
-proc militaryState*(f: Faker): string = "TODO"
-proc postalcode*(f: Faker): string = "TODO"
-proc postalcodeInState*(f: Faker, stateAbbr: string): string = "TODO"
-proc postalcodePlus4*(f: Faker): string = "TODO"
+proc militaryShip*(f: Faker): string =
+  ## Returns random military ship prefix.
+  runnableExamples:
+    let f = newFaker("en_US")
+    echo f.militaryShip()
+  f.rand.sample(military_ship_prefix)
+proc militaryState*(f: Faker): string =
+  ## Returns random military state abbr (AE/AA/AP).
+  runnableExamples:
+    let f = newFaker("en_US")
+    echo f.militaryState()
+  f.rand.sample(military_state_abbr)
+proc postalcode*(f: Faker): string =
+  ## Alias for postcode.
+  runnableExamples:
+    let f = newFaker("en_US")
+    echo f.postalcode()
+  f.postcode()
+proc postalcodeInState*(f: Faker, stateAbbr: string): string =
+  ## Returns random postcode (state-specific ranges not yet implemented).
+  runnableExamples:
+    let f = newFaker("en_US")
+    echo f.postalcodeInState("CA")
+  f.postcode()
+proc postalcodePlus4*(f: Faker): string =
+  ## Returns postcode in `#####-####` format.
+  runnableExamples:
+    let f = newFaker("en_US")
+    echo f.postalcodePlus4()
+  f.postcode() & "-" & f.numerify("####")
 proc postcode*(f: Faker): string =
   ## Returns random postcode.
   runnableExamples:
@@ -1825,5 +1857,15 @@ proc zipcode*(f: Faker): string =
     ##   47542
 
   f.postcode()
-proc zipcodeInState*(f: Faker, stateAbbr: string): string = "TODO"
-proc zipcodePlus4*(f: Faker): string = "TODO"
+proc zipcodeInState*(f: Faker, stateAbbr: string): string =
+  ## Returns random zipcode (state-specific ranges not yet implemented).
+  runnableExamples:
+    let f = newFaker("en_US")
+    echo f.zipcodeInState("CA")
+  f.postalcodeInState(stateAbbr)
+proc zipcodePlus4*(f: Faker): string =
+  ## Returns zipcode in `#####-####` format.
+  runnableExamples:
+    let f = newFaker("en_US")
+    echo f.zipcodePlus4()
+  f.postalcodePlus4()
