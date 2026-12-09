@@ -88,9 +88,12 @@ proc writeProvidersIndexFiles(): seq[string] =
       locales = readLocalesFromDir(providerDir)
       importLines = locales.mapIt(&"import {moduleName}/{moduleName}_{it}")
       interfaceFile = providerDir/"interfaces.nim"
-      procDefs = readFile(interfaceFile).parseProcDef()
+      interfaceSrc = readFile(interfaceFile)
+      procDefs = interfaceSrc.parseProcDef()
     result.add(moduleName)
     lines.add(importLines)
+    if "tables" in interfaceSrc:
+      lines.add("import tables")
     lines.add("export base")
     lines.add("")
     for p in procDefs:

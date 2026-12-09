@@ -82,14 +82,14 @@ TODO list.
 - [x] faker.provider.address
 - [x] faker.provider.automotive
 - [x] faker.provider.bank
-- [ ] faker.provider.barcode
+- [x] faker.provider.barcode
 - [x] faker.provider.color
 - [x] faker.provider.company
-- [ ] faker.provider.credit_card
+- [x] faker.provider.credit_card
 - [x] faker.provider.currency
-- [ ] faker.provider.date_time
+- [x] faker.provider.date_time
 - [x] faker.provider.file
-- [ ] faker.provider.geo
+- [x] faker.provider.geo
 - [x] faker.provider.internet
 - [x] faker.provider.isbn
 - [x] faker.provider.job
@@ -97,8 +97,8 @@ TODO list.
 - [x] faker.provider.misc
 - [x] faker.provider.person
 - [x] faker.provider.phone_number
-- [ ] faker.provider.profile
-- [ ] faker.provider.python
+- [x] faker.provider.profile
+- [x] faker.provider.python
 - [x] faker.provider.ssn
 - [x] faker.provider.user_agent
 
